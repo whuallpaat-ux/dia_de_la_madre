@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Día Mamá</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#f7bfd0,#ffdce8,#fff0f5);
+
+    overflow:hidden;
+
+    position:relative;
+
+    padding:15px;
+}
+
+/* BRILLOS */
+
+body::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background-image:
+    radial-gradient(rgba(255,255,255,0.7) 2px, transparent 2px);
+
+    background-size:120px 120px;
+
+    opacity:0.4;
+
+    animation:mover 12s linear infinite;
+}
+
+@keyframes mover{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(100px);
+    }
+
+}
+
+/* CORAZONES */
+
+.corazon{
+
+    position:absolute;
+
+    top:-100px;
+
+    animation:caer linear infinite;
+
+    z-index:1;
+}
+
+@keyframes caer{
+
+    0%{
+        transform:translateY(-100px) rotate(0deg);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(120vh) rotate(360deg);
+        opacity:0;
+    }
+
+}
+
+/* TARJETA */
+
+.card{
+
+    width:100%;
+
+    max-width:420px;
+
+    background:rgba(255,255,255,0.28);
+
+    border:3px solid rgba(255,255,255,0.6);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:30px;
+
+    padding:25px 20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:18px;
+
+    position:relative;
+
+    z-index:2;
+
+    box-shadow:0 10px 35px rgba(0,0,0,0.15);
+
+}
+
+/* FOTO */
+
+.imagen{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+}
+
+.imagen img{
+
+    width:220px;
+
+    height:310px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    border:5px solid white;
+
+    box-shadow:0 0 20px rgba(255,105,180,0.5);
+
+}
+
+/* TEXTO */
+
+.texto{
+
+    width:100%;
+
+    text-align:center;
+
+    color:#7a002b;
+}
+
+.titulo{
+
+    font-size:38px;
+
+    font-weight:700;
+
+    line-height:1.1;
+
+    color:#ff2d75;
+
+    margin-bottom:10px;
+}
+
+.linea{
+
+    width:70%;
+
+    height:3px;
+
+    background:#ff2d75;
+
+    margin:10px auto;
+
+    border-radius:50px;
+}
+
+.subtitulo{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:42px;
+
+    color:#ff2d75;
+
+    margin-bottom:10px;
+}
+
+/* MENSAJE */
+
+.mensaje{
+
+    font-size:15px;
+
+    line-height:1.5;
+
+    margin-bottom:15px;
+
+    padding:0 5px;
+}
+
+/* TE AMO */
+
+.teamo{
+
+    font-family:'Great Vibes',cursive;
+
+    font-size:40px;
+
+    color:#ff2d75;
+
+    margin-top:5px;
+}
+
+.frase{
+
+    font-size:16px;
+
+    color:#ff2d75;
+
+    margin-bottom:20px;
+}
+
+/* BOTON */
+
+.boton{
+
+    padding:12px 22px;
+
+    border:none;
+
+    border-radius:50px;
+
+    background:linear-gradient(to right,#ff0066,#ff4d94);
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.4s;
+
+    box-shadow:0 0 18px rgba(255,0,102,0.4);
+}
+
+.boton:hover{
+
+    transform:scale(1.05);
+}
+
+</style>
+</head>
+<body>
+
+<!-- AUDIO -->
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- CORAZONES -->
+
+<script>
+
+for(let i=0;i<25;i++){
+
+    let corazon=document.createElement("div");
+
+    corazon.classList.add("corazon");
+
+    corazon.innerHTML="💖";
+
+    corazon.style.left=Math.random()*100+"vw";
+
+    corazon.style.fontSize=(Math.random()*18+10)+"px";
+
+    corazon.style.animationDuration=(Math.random()*5+6)+"s";
+
+    document.body.appendChild(corazon);
+}
+
+</script>
+
+<!-- TARJETA -->
+
+<div class="card">
+
+    <!-- FOTO -->
+
+    <div class="imagen">
+
+        <img src="Mama.jpeg" alt="Mamá">
+
+    </div>
+
+    <!-- TEXTO -->
+
+    <div class="texto">
+
+        <div class="titulo">
+            ¡Feliz<br>
+            Día Mamá!
+        </div>
+
+        <div class="linea"></div>
+
+        <div class="subtitulo">
+            Mamá
+        </div>
+
+        <div class="mensaje">
+
+            Mamá, aunque hoy la distancia nos separe,
+            quiero que sepas que siempre estás en mi corazón 💖
+            <br><br>
+
+            Extraño tus abrazos, tus consejos
+            y cada momento a tu lado.
+            <br><br>
+
+            Gracias por darme tu amor incluso desde lejos.
+            Todo lo que soy es gracias a ti 🌸
+            <br><br>
+
+            Te pienso todos los días
+            y espero pronto volver a verte.
+            <br><br>
+
+            Feliz Día de la Madre ❤️
+
+        </div>
+
+        <div class="teamo">
+            Te amo
+        </div>
+
+        <div class="frase">
+            con todo mi corazón 💖
+        </div>
+
+        <button class="boton" onclick="mensaje()">
+
+            Mensaje Especial 💌
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* MENSAJE */
+
+function mensaje(){
+
+    alert("💖 Mamá, aunque estés lejos siempre vivirás en mi corazón. Te extraño mucho 💖");
+
+}
+
+/* MUSICA */
+
+window.onload = function(){
+
+    document.body.addEventListener("click", function(){
+
+        let audio = document.getElementById("musica");
+
+        audio.play();
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
